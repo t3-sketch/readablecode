@@ -63,9 +63,24 @@ for horizon_days, labels in [(7, labels_7), (90, labels_90)]:
 
 描画用のセルやスクリプトでは、対象の実験を明示して保存済みの表を読む。新しいカーネルで学習を実行せずに図を再生成でき、分母と条件が意図した実験に一致することを確かめる。軽い探索では元表と図を隣のセルに置くだけでよい。
 
+## 5. 同じセルを再実行しても結果が変わらないようにする
+
+再生時間を秒から分に直す例。Notebookでは同じセルを何度も実行するので、入力の列や変数を上書きしない。
+
+```python
+# 悪い例（2回実行すると、分に直した値をさらに60で割る）
+plays["seconds"] = plays["seconds"] / 60
+
+# 良い例
+plays["play_minutes"] = plays["seconds"] / 60
+```
+
+120秒の再生は、良い例なら何度実行しても2分のまま。悪い例では2回目に1/30になり、列名も中身と食い違う。新しいカーネルで上から1回ずつ実行する確認では見つからないので、変換したセルを2回続けて実行し、要約統計が変わらないことを確かめる。`inplace=True`、`pop`、セルの外で作ったリストへの `append` も同じ問題を起こす。元のデータは残し、新しい列名か新しい変数に書き出す。
+
 ## 考え方の出典
 
 - 計算結果を保存して描画を独立させる考え方を参考にした。[Yanbo Zhang, vibe-research-coding](https://github.com/Zhangyanbo/vibe-research-skill/blob/174a799206b44ceb3b395933fd1e434d8bff70a2/skills/vibe-research-coding/SKILL.md)
 - 読み手に合わせた構成、判断過程の記録、意味のあるセル分割を参考にした。[Ten Simple Rules for Writing and Sharing Computational Analyses in Jupyter Notebooks](https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1007007)
 - 熟練者がデータ変換の仮説を確かめていた観察結果を、途中出力の例に応用した。[Expert Practices that Enable Effective Code Comprehension in Data Science](https://lau.ucsd.edu/pubs/2025_sigcse_experts_vs_novices_SIGCSE.pdf)
 - 再実行時にセルの順番が影響する事例を確認する。[Assessing and Restoring Reproducibility of Jupyter Notebooks](https://research.monash.edu/en/publications/assessing-and-restoring-reproducibility-of-jupyter-notebooks/)
+- データをその場で書き換えず、再実行で結果が変わらないようにする方針を参考にした。[Sadegh Rizi, research-code-style](https://github.com/sadegh-rizi/networkbio/blob/09a11996ba5f6afbc0df8c05d9762f3fecd1145d/.claude/skills/research-code-style/SKILL.md)

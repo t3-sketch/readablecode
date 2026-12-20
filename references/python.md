@@ -78,4 +78,5 @@ variant = recommend(plays_30s, candidates, k=10)
 - 判断の優先順位と、計算を追いにくくする共通化を避ける方針を参考にした。[Enrico Toffalini, coding-style-enrico](https://github.com/EnricoToffalini/ai-skills/blob/a876e0d31bec24cf3103766113077886391703eb/coding-style-enrico/SKILL.md)
 - 数学の記号と業務・研究の言葉を、想定読者に応じて使い分ける。[The Pragmatic Programmer for Machine Learning 第6章、特に6.2](https://ppml.dev/writing-code.html)
 - 実験ごとの分岐が増える共通化を見直す。[Sandi Metz, The Wrong Abstraction](https://sandimetz.com/blog/2016/1/20/the-wrong-abstraction)
+- 構造を足す条件と、分野の研究者が条件を変えられるかという確認を参考にした。[Sadegh Rizi, research-code-style](https://github.com/sadegh-rizi/networkbio/blob/09a11996ba5f6afbc0df8c05d9762f3fecd1145d/.claude/skills/research-code-style/SKILL.md)
 - 理由が分かりにくい判断をコメントに残す方針は、コードの意図をテスト名で、採用しなかった案の理由をコメントで伝える運用に基づく。
