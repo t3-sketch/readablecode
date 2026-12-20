@@ -44,9 +44,9 @@ active_days = interior_days + active_on_start + active_on_end
 入力の経路コードが推薦で0、自発で1と決まっている例。意味を解釈する箇所で列の名前に翻訳する。
 
 ```python
-# 悪い例
-a = events.loc[events["route"] == 0]
-b = events.loc[events["route"] == 1]
+# 悪い例（名前がコードの値を繰り返すだけで、意味を対応表に頼る）
+route_0_events = events.loc[events["route"] == 0]
+route_1_events = events.loc[events["route"] == 1]
 
 # 良い例
 recommended_plays = events.loc[events["route"] == 0]

@@ -5,11 +5,11 @@
 音声特徴量とクエリの内積を求める例。式に登場する変数が何に対応するかを関数の入口で明らかにする。
 
 ```python
-# 悪い例
-def calc(x, y):
-    return x @ y
+# 悪い例（型や処理名で名付けていて、何に対するスコアか分からない）
+def compute_similarity(matrix, vector):
+    return matrix @ vector
 
-s = calc(embeddings, query)
+result = compute_similarity(embeddings, query)
 
 # 良い例
 def score_tracks(track_embeddings, query_embedding):

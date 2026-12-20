@@ -2,19 +2,20 @@
 
 ## 1. どのデータから基準を学んだかを見せる
 
-標準化の例。読み手が学習用と検証用を取り違えないように、学習と適用を近くに置く。
+標準化の例。先に分割し、学習データだけで基準を学ぶ。学習と適用を近くに置き、どちらのデータかを名前で示す。
 
 ```python
-# 悪い例
-a = scaler.fit_transform(a)
-b = scaler.transform(b)
+# 悪い例（名前は明快だが、検証データも平均と分散の計算に入る）
+features_scaled = scaler.fit_transform(features)
+X_train, X_valid = train_test_split(features_scaled, test_size=0.2, random_state=0)
 
 # 良い例
+X_train, X_valid = train_test_split(features, test_size=0.2, random_state=0)
 X_train_scaled = scaler.fit_transform(X_train)
 X_valid_scaled = scaler.transform(X_valid)
 ```
 
-学習値を1と3に固定し、検証値だけを5から101に変える。学習値だけで求めた平均はどちらも2。検証値の変更で平均が動けば、基準を決める範囲を調べる。
+学習値を1と3に固定し、検証値だけを5から101に変える。`scaler.mean_` がどちらも2のままなら、検証データは基準に入っていない。値が動けば、基準を決める範囲を調べる。
 
 ## 2. 指標の定義が分かれる小さな例を作る
 
